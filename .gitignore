@@ -1,0 +1,17 @@
+# Java / Maven
+backend/target
+*.class
+*.log
+
+# Node.js
+frontend/node_modules
+frontend/.next
+frontend/out
+
+# OS / IDE
+.DS_Store
+.vscode
+.idea
+
+# Docker
+*.env
