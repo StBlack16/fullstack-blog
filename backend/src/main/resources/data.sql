@@ -1,13 +1,14 @@
--- Demo user
-INSERT INTO users (id, username, email) VALUES (1, 'demo', 'demo@example.com')
-ON DUPLICATE KEY UPDATE username='demo', email='demo@example.com';
+-- Table that strores the data of demo users
+INSERT INTO users (id, username, email)
+SELECT 1, 'demo', 'demo@example.com'
+WHERE NOT EXISTS (SELECT 1 FROM users WHERE id = 1);
 
--- Demo post
+-- Table that strores the data of demo posts
 INSERT INTO posts (id, title, content, created_at, author_id)
-VALUES (1, 'Welcome Post', 'This is your first blog post!', NOW(), 1)
-ON DUPLICATE KEY UPDATE title='Welcome Post', content='This is your first blog post!';
+SELECT 1, 'Welcome Post', 'This is your first blog post!', CURRENT_TIMESTAMP, 1
+WHERE NOT EXISTS (SELECT 1 FROM posts WHERE id = 1);
 
--- Demo comment
-INSERT INTO comments (id, content, created_at, author_id, post_id)
-VALUES (1, 'Nice post!', NOW(), 1, 1)
-ON DUPLICATE KEY UPDATE content='Nice post!';
+-- Table that strores the data of demo comments
+INSERT INTO comments (id, content, created_at, post_id, author_id)
+SELECT 1, 'Nice post!', CURRENT_TIMESTAMP, 1, 1
+WHERE NOT EXISTS (SELECT 1 FROM comments WHERE id = 1);

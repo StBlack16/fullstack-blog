@@ -16,15 +16,13 @@ public class User {
   @Column(nullable = false, unique = true)
   private String email;
 
-  // No password handling for this simple demo
-  // Relations
+  // due to this being a demo, there is no need for user passwords
   @OneToMany(mappedBy = "author", cascade = CascadeType.ALL)
   private List<Post> posts;
 
   @OneToMany(mappedBy = "author", cascade = CascadeType.ALL)
   private List<Comment> comments;
 
-  // getters/setters
   public Long getId() { return id; }
   public void setId(Long id){ this.id = id; }
   public String getUsername(){ return username; }

@@ -23,7 +23,6 @@ public class Comment {
   @JoinColumn(name = "post_id")
   private Post post;
 
-  // getters/setters
   public Long getId(){ return id; }
   public void setId(Long id){ this.id = id; }
   public String getContent(){ return content; }

@@ -33,7 +33,6 @@ public class PostController {
 
   @PostMapping
   public ResponseEntity<PostResponse> create(@RequestBody PostRequest req){
-    // convenience: create author if missing
     if (req.authorId == null) {
       User u = userService.createIfNotExist("demo", "demo@example.com");
       req.authorId = u.getId();

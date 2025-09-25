@@ -30,7 +30,6 @@ public class Post {
   @OneToMany(mappedBy = "post", cascade = CascadeType.ALL)
   private List<Comment> comments;
 
-  // getters/setters
   public Long getId(){ return id; }
   public void setId(Long id){ this.id = id; }
   public String getTitle(){ return title; }

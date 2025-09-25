@@ -1,0 +1,21 @@
+{
+  "scripts": {
+    "prepare": "husky install",
+    "lint": "next lint",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write ."
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "next lint --fix",
+      "prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "eslint-config-next": "14.2.0",
+    "prettier": "^3.2.5",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.0"
+  }
+}
